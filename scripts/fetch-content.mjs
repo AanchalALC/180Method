@@ -96,7 +96,7 @@ function buildImage(heroImage, slugForError) {
     alt: heroImage.alt,
     hero: imageVariant(ref, { w: 1600, fit: 'max' }),
     card: imageVariant(ref, { w: 800, fit: 'max' }),
-    og: imageVariant(ref, { w: 1200, h: 630 }),
+    og: imageVariant(ref, { w: 1200, h: 630, fm: 'jpg' }),
   }
 }
 

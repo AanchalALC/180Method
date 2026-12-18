@@ -50,7 +50,7 @@ export default function Reviews() {
         <div className="flex items-center gap-4">
           <Stars rating={5} className="[&_svg]:h-5 [&_svg]:w-5" />
           <p className="font-display text-fluid-sm uppercase tracking-[0.14em] text-paper-100">
-            {average} / 5 · {reviews.length} reviews
+            Rated {average} out of 5 from {reviews.length} reviews
           </p>
         </div>
       </PageHero>

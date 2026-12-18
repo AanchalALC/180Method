@@ -115,8 +115,8 @@ export default function Navbar() {
         className={cn(
           'on-dark fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500 ease-brand',
           scrolled
-            ? 'bg-ink-950/95 shadow-[0_1px_0_0_rgba(220,229,118,0.14),0_18px_40px_-24px_rgba(0,0,0,0.9)] backdrop-blur-xl'
-            : 'bg-ink-950/80 backdrop-blur-md'
+            ? 'bg-ink-950 shadow-[0_1px_0_0_rgba(220,229,118,0.14),0_18px_40px_-24px_rgba(0,0,0,0.9)] backdrop-blur-xl'
+            : 'bg-ink-950 backdrop-blur-md'
         )}
         style={{ height: 'var(--header-h)' }}
       >

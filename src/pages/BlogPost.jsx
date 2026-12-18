@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowUp, ArrowUpRight } from 'lucide-react'
 import { Seo } from '@/components/ui/Widgets'
 import {
   Button,
@@ -12,6 +12,8 @@ import {
 } from '@/components/ui/Primitives'
 import posts from '@/content/posts.json'
 import { whatsappLink } from '@/data/site'
+import { lenisInstance } from '@/lib/lenis'
+import { usePrefersReducedMotion } from '@/lib/useReducedMotion'
 import NotFound from './NotFound'
 
 function formatDate(iso) {
@@ -26,6 +28,7 @@ function formatDate(iso) {
    ========================================================================== */
 export default function BlogPost() {
   const { slug } = useParams()
+  const reducedMotion = usePrefersReducedMotion()
   const post = posts.find((p) => p.slug === slug)
   if (!post) return <NotFound />
 
@@ -144,6 +147,22 @@ export default function BlogPost() {
           </div>
         </Section>
       )}
+
+      <button
+        type="button"
+        aria-label="Scroll to top"
+        title="Scroll to top"
+        onClick={() => {
+          if (lenisInstance) {
+            lenisInstance.scrollTo(0, { immediate: reducedMotion })
+          } else {
+            window.scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' })
+          }
+        }}
+        className="fixed bottom-6 right-4 z-50 grid h-12 w-12 place-items-center rounded-full bg-lime text-ink shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-lime-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 sm:bottom-8 sm:right-6"
+      >
+        <ArrowUp className="h-5 w-5" aria-hidden="true" />
+      </button>
 
       {/* <Section tone="ink" className="py-section-sm">
         <div className="container-x text-center">
