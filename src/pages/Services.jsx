@@ -229,6 +229,7 @@ export default function Services() {
         title="Functional Training Studio in Mumbai | 180 Method"
         description="Join our functional training studio in Mumbai for strength training, calisthenics, expert coaching, and holistic wellness programs."
         path="/services/"
+        image="/images/services/hero.jpeg"
       />
 
       <ServicesHero />

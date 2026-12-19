@@ -60,10 +60,11 @@ function extractSeo(componentName) {
   const title = attrs.match(/\btitle="([^"]*)"/)?.[1]
   const description = attrs.match(/\bdescription="([^"]*)"/)?.[1]
   const path = attrs.match(/\bpath="([^"]*)"/)?.[1]
+  const image = attrs.match(/\bimage="([^"]*)"/)?.[1]
   if (!title || !description || !path) {
     throw new Error(`Could not extract title/description/path from <Seo> in ${componentName}.jsx`)
   }
-  return { path, title, description }
+  return { path, title, description, image }
 }
 
 function escapeHtml(str) {
@@ -91,7 +92,9 @@ for (const { path, title, description, image } of legacyRoutes) {
   const url = `${SITE_URL}${path}`
   const safeTitle = escapeHtml(title)
   const safeDescription = escapeHtml(description)
-  const shareImage = image || `${SITE_URL}/images/og-default.jpg`
+  const shareImage = image
+    ? (image.startsWith('http') ? image : `${SITE_URL}${image}`)
+    : `${SITE_URL}/images/og-default.jpg`
 
   let html = template
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`)
@@ -101,6 +104,8 @@ for (const { path, title, description, image } of legacyRoutes) {
     .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/, `<meta property="og:description" content="${safeDescription}" />`)
     .replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`)
     .replace(/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${shareImage}" />`)
+    .replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${safeTitle}" />`)
+    .replace(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${safeDescription}" />`)
     .replace(/<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${shareImage}" />`)
 
   // Google Search Console verification tag is only valid for the home page.
@@ -150,6 +155,8 @@ function applyMeta(html, { title, description, url, ogImage, ogType }) {
     .replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${escapeHtml(title)}" />`)
     .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/, `<meta property="og:description" content="${escapeHtml(description)}" />`)
     .replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`)
+    .replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${escapeHtml(title)}" />`)
+    .replace(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${escapeHtml(description)}" />`)
   if (ogImage) {
     out = out.replace(/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${ogImage}" />`)
     out = out.replace(/<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${ogImage}" />`)

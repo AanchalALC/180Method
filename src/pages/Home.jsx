@@ -527,6 +527,7 @@ export default function Home() {
         title="Personal Training Studio & Fitness Centre | 180 Method"
         description="180 Method is a leading personal training studio and fitness centre in Mumbai, offering expert coaching for strength, fitness, and wellness."
         path="/"
+        image="/images/home/hero-1.jpeg"
       />
       <Hero />
       <TickerBand items={[site.promise, site.strapline, site.tagline]} />

@@ -232,6 +232,7 @@ export default function About() {
         title="About Us | 180 Method"
         description="Learn about 180 Method and our holistic approach to fitness, nutrition, and mental well-being for lasting health and body transformation."
         path="/aboutus/"
+        image="/images/about/hero.jpeg"
       />
 
       <AboutHero />

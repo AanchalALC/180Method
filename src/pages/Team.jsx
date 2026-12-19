@@ -188,6 +188,7 @@ export default function Team() {
         title="Our Team | Coaches, Therapists & Nutritionists | 180 Method"
         description="Meet the coaches, therapists and nutritionists at 180 Method in Mumbai, and find the support that fits your goals."
         path="/team/"
+        image="/images/team/hero.jpeg"
       />
 
       <TeamHero />

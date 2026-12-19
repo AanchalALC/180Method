@@ -113,6 +113,7 @@ export default function Counselling() {
         title="Mental Health Support | 180 Method"
         description="180 Method combines personalized fitness plans with mental health support to help you achieve sustainable physical and emotional well-being."
         path="/counselling/"
+        image="/images/home/counselling-room2.jpeg"
       />
 
       <CounsellingHero />
